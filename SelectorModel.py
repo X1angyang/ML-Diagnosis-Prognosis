@@ -52,7 +52,7 @@ class DiagnosisFeatureSelector:
     def __init__(self):
         pass
     def get_selector(self, model):
-        selector_list = {'enet': self._selector_multi_enet,
+        selector_list = {'Enet': self._selector_multi_enet,
                          'lasso': self._selector_lasso,
                          'RF': self._selector_random_forest,
                          'xgboost': self._selector_xgboost,
