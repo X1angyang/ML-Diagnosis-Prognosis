@@ -15,7 +15,7 @@ test_file = './data/diagnosis.test.txt'
 
 interest_genes_file = './data/interest.genes.txt'
 ```
-selector_model和classifier_model可以制定单一模型，则运行特定组合的模型。也可以都指定为all,则运行所有组合的模型。selector_model 可以指定为None,此时不进行特征筛选。
+selector_model和classifier_model可以指定单一模型，则运行特定组合的模型。也可以都指定为all,则运行所有组合的模型。selector_model 可以指定为None,此时不进行特征筛选。
 评价指标默认MCC，所有可选的评价指标：MCC，accuracy，auc，f1，sensitivity，specificity，precision，recall
 ```
 output_dir = './res'
@@ -32,24 +32,32 @@ diagnosis = Diagnosis(output_dir,
 diagnosis.run()
 ```
 绘制指标的热图
+
 ```
 diagnosis.find_best_model()
 diagnosis.plot_heatmap(output_dir)
 ```
 MCC指标热图
+
 ![img.png](img/diagnosis_MCC.png)
 
 SHAP分析运行run_shap()函数并使用plot_shap()绘制SHAP结果
+
 ```
 diagnosis.run_shap(diagnosis.best_model_name)
 diagnosis.save_model_res(output_dir, diagnosis.best_model_name)
 diagnosis.plot_shap(output_dir, diagnosis.best_model_name)
 ```
 特征数值大小与预测结果的关系图
+
 ![img.png](img/diagnosis_img1.png)
+
 分类模型中特征对最终预测结果的贡献度
+
 ![img.png](img/diagnosis_img2.png)
+
 每个特征与SHAP值的关系
+
 ![img.png](img/diagnosis_img3.png)
 
 当然，脚本还可以提供ROC曲线
@@ -57,3 +65,9 @@ diagnosis.plot_shap(output_dir, diagnosis.best_model_name)
 diagnosis.plot_roc(output_dir, diagnosis.best_model_name)
 ```
 ![img.png](img/diagnosis_ROC.png)
+
+----
+
+Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=xxxxYxxxYxxY/ML-Diagnosis-Prognosis&type=Date)](https://star-history.com/#xxxxYxxxYxxY/ML-Diagnosis-Prognosis&Date)
