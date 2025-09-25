@@ -147,7 +147,7 @@ class DiagnosisFeatureSelector:
         return res
 
     @staticmethod
-    def _selector_lasso(data, labels, top_k=20, thread=4, cv=5):
+    def _selector_lasso(data, labels, top_k=20, thread=4, cv=5, random_state=42):
         """
 
         :param data:
@@ -166,7 +166,7 @@ class DiagnosisFeatureSelector:
             cv=cv,  # 5折交叉验证
             max_iter=10000,
             n_jobs=thread,  # 使用所有CPU核心
-            random_state=42,
+            random_state=random_state,
             selection='random'  # 对高维数据更稳定
         )
 

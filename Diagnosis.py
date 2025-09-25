@@ -86,7 +86,7 @@ class Diagnosis:
     def plot_heatmap(self, output_dir, figsize=(6, 15)):
         metrics_file = os.path.join(output_dir, 'metrics.txt')
         fig_file = os.path.join(output_dir, 'metrics.pdf')
-        plot.plot_heatmap(self.model_res_all, fig_file, metrics_file, highlight=self.best_model_name, figsize=figsize)
+        plot.plot_heatmap(self.model_res_all, fig_file, metrics_file, target_metric=self.metric, highlight=self.best_model_name, figsize=figsize)
 
     def plot_roc(self, output_dir, model_name):
         classifier = self.model_res_all[model_name]['classifier']
@@ -100,17 +100,33 @@ class Diagnosis:
 
             for model_name, model_res in self.model_res_all.items():
                 classifier_res = model_res['classifier']
+                selector_res = model_res['selector']
                 if classifier_res['eval_metrics'] is not None:
                     if classifier_res['eval_metrics'][self.metric] > best_score:
                         best_score = classifier_res['eval_metrics'][self.metric]
                         self.best_model = model_res
                         self.best_model_name = model_name
+                    elif classifier_res['eval_metrics'][self.metric] == best_score:
+                        if len(selector_res['selected_features']) < len(self.best_model['selector']['selected_features']):
+                            # 相同时，取少的基因
+                            self.best_model = model_res
+                            self.best_model_name = model_name
+                        elif len(selector_res['selected_features']) == len(self.best_model['selector']['selected_features']):
+                            # 相同时，查看训练集的评估值
+                            if classifier_res['train_metrics'][self.metric] > self.best_model['classifier']['train_metrics'][self.metric]:
+                                self.best_model = model_res
+                                self.best_model_name = model_name
                 else:
                     # 没有验证集，使用训练集
                     if classifier_res['train_metrics'][self.metric] > best_score:
                         best_score = classifier_res['train_metrics'][self.metric]
                         self.best_model = model_res
                         self.best_model_name = model_name
+                    elif classifier_res['train_metrics'][self.metric] == best_score:
+                        if len(selector_res['selected_features']) < len(self.best_model['selector']['selected_features']):
+                            # 相同时，取少的基因
+                            self.best_model = model_res
+                            self.best_model_name = model_name
 
     def save_model_res(self, output_dir, model_name):
         if model_name == self.best_model_name:

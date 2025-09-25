@@ -62,7 +62,7 @@ def plot_roc(file_, classifier, title):
     plt.close()
 
 
-def plot_heatmap(model_res_all, fig_file, metrics_file, highlight=None, figsize=(6, 15)):
+def plot_heatmap(model_res_all, fig_file, metrics_file, target_metric, highlight=None, figsize=(6, 15)):
     # 整理结果
     data = []
     for model_name, model_res in model_res_all.items():
@@ -104,6 +104,10 @@ def plot_heatmap(model_res_all, fig_file, metrics_file, highlight=None, figsize=
             plot_data.append(line)
             model_names.append(model)
         plot_data = pd.DataFrame(plot_data, columns=data_types, index=model_names)
+        if metric == target_metric:
+            # 将最优模型放到第一行
+            index = [highlight] + [i for i in model_names if i != highlight]
+            plot_data = plot_data.reindex(index)
         if len(data_types) == 1 and data_types[0] == 'train':
             plot_data = plot_data.sort_values(by='train', ascending=False)
         if 'eval' in data_types:
