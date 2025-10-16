@@ -3,6 +3,9 @@
 
 诊断模型特征选择方法：Enet、Lasso、RF、xgboost、glmboost、plsRglm、StepGLM[forward]、StepGLM[backward]、StepGLM[both]
 诊断模型分类方法：xgboost、RF、SVM、GBM、LDA、NaiveBayes、Ridge、MLP
+### 环境
+
+conda.env 是我使用的conda环境，由于不是专门为这个项目准备的，仅供参考
 
 ### 使用方法
 建议准备3个数据集文件，分别用于模型的训练，模型挑选和模型验证
